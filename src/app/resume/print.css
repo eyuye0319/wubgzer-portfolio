@@ -1,0 +1,117 @@
+/* Screen styling comes from the site's own tokens. This file only handles the
+   printed sheet, where the dark palette would burn a cartridge and the site
+   chrome is noise.
+
+   Everything is scoped under @media print, so it costs a screen reader and a
+   normal visitor nothing. */
+@media print {
+  @page {
+    size: A4;
+    margin: 11mm 12mm 12mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  /* Site chrome has no meaning on paper. Scoped to body's own children: an
+     unscoped `header` rule also matched the resume's masthead and printed a
+     sheet with no name or contact details on it. */
+  body > header,
+  body > footer,
+  .no-print {
+    display: none !important;
+  }
+
+  .resume {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .resume * {
+    color: #000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .resume a {
+    text-decoration: none;
+  }
+
+  /* Links are dead on paper, so the destination is printed after the text. */
+  .resume a[data-print-url]::after {
+    content: " (" attr(data-print-url) ")";
+    font-size: 0.7em;
+    word-break: break-all;
+  }
+
+  .resume hr,
+  .resume [class*="border"] {
+    border-color: #bbb !important;
+  }
+
+  /* Never orphan a heading from the entry underneath it. */
+  .resume h2,
+  .resume h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .resume li,
+  .resume article {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+/* Density. The screen layout breathes; a resume must not. Untouched, this ran
+   to four A4 sheets, which is two more than anyone reads. These rules only
+   compress type and spacing — no content is hidden, and nothing drops below
+   10pt, which is the floor for comfortable print. */
+@media print {
+  .resume {
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+
+  .resume h1 {
+    font-size: 20pt;
+    line-height: 1.1;
+  }
+  .resume h2 {
+    font-size: 8pt;
+  }
+  .resume h3 {
+    font-size: 11pt;
+  }
+  .resume p,
+  .resume dd,
+  .resume li {
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+
+  /* The prose measure is a screen concern; on A4 the page is the measure. */
+  .resume .measure,
+  .resume .measure-tight {
+    max-width: none;
+  }
+
+  .resume section {
+    margin-top: 0.85rem;
+  }
+  .resume header {
+    gap: 0.5rem;
+    padding-bottom: 0.75rem;
+  }
+  .resume li,
+  .resume dl > div {
+    padding-block: 0.4rem;
+  }
+  .resume header p,
+  .resume li p {
+    margin-top: 0.25rem;
+  }
+}

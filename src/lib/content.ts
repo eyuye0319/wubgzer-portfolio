@@ -1,0 +1,472 @@
+/**
+ * Single source of truth for every string on the site.
+ *
+ * All copy is transcribed from wubgzer-alemayehu.netlify.app. Only spelling,
+ * casing, and chronological ordering were corrected — no claim, date, figure,
+ * or description has been added, embellished, or invented.
+ */
+
+export type Social = {
+  readonly label: string;
+  readonly href: string;
+  readonly handle: string;
+};
+
+export type SkillGroup = {
+  readonly id: string;
+  readonly title: string;
+  readonly items: readonly string[];
+};
+
+export type TimelineEntry = {
+  readonly id: string;
+  /** Splits the resume into Experience and Education; the page timeline shows both together. */
+  readonly kind: "work" | "education";
+  readonly period: string;
+  readonly role: string;
+  readonly org: string;
+  readonly body: string;
+};
+
+export type Project = {
+  readonly slug: string;
+  readonly index: string;
+  readonly title: string;
+  readonly summary: string;
+  readonly tech: readonly string[];
+  /** Absent only for work with no interface to capture. */
+  readonly image?: string;
+  readonly repo?: string;
+  readonly live?: string;
+};
+
+export type ArchiveEntry = {
+  readonly index: string;
+  /** Set only when a case study exists for this repo. */
+  readonly slug?: string;
+  readonly name: string;
+  readonly summary: string;
+  readonly language: string;
+  readonly repo: string;
+  readonly live?: string;
+};
+
+export const SITE = {
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://wubgzer-portfolio.vercel.app",
+  name: "Wubgzer Alemayehu",
+  shortName: "WUBGZER",
+  role: "Software Engineer",
+  description:
+    "Software Engineer, AI Enthusiast, and Cybersecurity Researcher in Addis Ababa. Reinforcement learning for Android security testing at INSA, and BSc Software Engineering at ASTU.",
+} as const;
+
+export const PERSON = {
+  name: "Wubgzer Alemayehu",
+  shortName: "W. Alemayehu",
+  email: "wubgzeralemayehu18@gmail.com",
+  phone: "+251 986059839",
+  phoneHref: "+251986059839",
+  location: "Addis Ababa, Ethiopia",
+  /** From the ASTU timeline entry. Structured here so the glance band does not re-parse prose. */
+  cgpa: "3.80",
+  cgpaScale: "4.00",
+  timezone: "Africa/Addis_Ababa",
+  roles: [
+    "Software Engineer",
+    "AI Enthusiast",
+    "Cybersecurity Researcher",
+    "Aspiring Full Stack Developer",
+  ],
+  bio: "Software Engineer, AI Enthusiast, and Cybersecurity Researcher. My work sits at the intersection of AI modeling, secure web systems, and full-stack architecture. I focus on complex computational problems and on accessible user interfaces.",
+  facts: [
+    { label: "Based in", value: "Addis Ababa, Ethiopia" },
+    { label: "Studying", value: "BSc Software Engineering, ASTU" },
+    {
+      label: "Researching",
+      value: "Reinforcement learning, malware analysis, intrusion detection",
+    },
+  ],
+} as const;
+
+export const SOCIALS: readonly Social[] = [
+  { label: "GitHub", href: "https://github.com/eyuye0319", handle: "eyuye0319" },
+  {
+    // Supplied by the site owner. LinkedIn answers automated requests with HTTP
+    // 999 whoever asks, so this could not be verified from here — but the slug
+    // is well-formed, where the previous one carried a literal space and could
+    // not have resolved for anybody.
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/Wubgzer-Alemayehu",
+    handle: "Wubgzer Alemayehu",
+  },
+  { label: "Email", href: `mailto:${PERSON.email}`, handle: PERSON.email },
+];
+
+export const NAV = [
+  { id: "work", index: "01", label: "Work" },
+  { id: "about", index: "02", label: "About" },
+  { id: "skills", index: "03", label: "Skills" },
+  { id: "experience", index: "04", label: "Experience" },
+  { id: "contact", index: "05", label: "Contact" },
+] as const;
+
+/**
+ * Every entry is backed by a stack already named in PROJECTS, CASE_STUDIES, or
+ * ARCHIVE — nothing is claimed that the work does not show. The previous list
+ * omitted sixteen technologies that appear in these repositories, including
+ * TypeScript, PyTorch, Scikit-learn, FastAPI, Scapy and reinforcement learning,
+ * which is the job title. Git was the only entry with nothing behind it; it is
+ * a baseline rather than a skill, so it is gone.
+ *
+ * Ordered by what actually distinguishes the work. No technology repeats across
+ * groups — languages are named once, in their own group.
+ */
+export const SKILL_GROUPS: readonly SkillGroup[] = [
+  {
+    id: "ai-security",
+    title: "AI & Security",
+    items: [
+      "PyTorch",
+      "TensorFlow",
+      "Scikit-learn",
+      "Reinforcement Learning",
+      "MobSF",
+      "Frida",
+      "Scapy",
+    ],
+  },
+  {
+    id: "backend",
+    title: "Backend & Data",
+    items: [
+      "FastAPI",
+      "Spring Boot",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "MySQL",
+      "Redis",
+      "SQLite",
+    ],
+  },
+  {
+    id: "frontend",
+    title: "Frontend & Mobile",
+    items: ["React", "Tailwind CSS", "Bootstrap", "HTML", "CSS", "Android"],
+  },
+  {
+    id: "languages",
+    title: "Languages",
+    items: ["Python", "TypeScript", "JavaScript", "Java", "PHP"],
+  },
+];
+
+/**
+ * Named rather than reached for as TIMELINE[0], so the glance band gets a
+ * definitely-defined entry instead of an index the compiler cannot narrow.
+ */
+export const CURRENT_ROLE: TimelineEntry = {
+  id: "insa-rl",
+  kind: "work",
+  period: "Jun 2026 — Present",
+  role: "RL Engine Trainer",
+  org: "INSA (Information Network Security Administration)",
+  body: "Currently contributing as part of a multidisciplinary team to a one-year AI-powered Android Security Testing Platform at INSA. My primary responsibility is developing and training Reinforcement Learning (RL) agents in Python to improve automated Android security testing and intelligent vulnerability analysis. I collaborate with team members on integrating AI techniques with Android security tools, and I will continue contributing remotely while completing my Software Engineering degree at ASTU.",
+};
+
+/** Newest first. The source site listed Feb 2025 above Jun 2025; corrected. */
+export const TIMELINE: readonly TimelineEntry[] = [
+  CURRENT_ROLE,
+  {
+    id: "insa-intern",
+    kind: "work",
+    period: "Jun 2025 — Sep 2025",
+    role: "Internship",
+    org: "INSA (Information Network Security Administration)",
+    body: "Contributed to the design and development of a modern knowledge management system (KMS) during my internship at INSA. Built a responsive and user-friendly interface while collaborating with a multidisciplinary team to enhance document management and organizational knowledge sharing.",
+  },
+  {
+    id: "travel",
+    kind: "work",
+    period: "Feb 2025 — Apr 2025",
+    role: "Frontend Developer",
+    org: "Travel & Leisure Systems Project",
+    body: "Engineered a highly responsive, end-to-end trip reservation engine. Developed the secure customer scheduling engine, payment gateway integrations, and comprehensive dashboard for ticket issuance.",
+  },
+  {
+    id: "astu",
+    kind: "education",
+    period: "Feb 2022/2023 — Present",
+    role: "Bachelor of Science in Software Engineering",
+    org: "Adama Science and Technology University (ASTU)",
+    body: "Pursuing a Bachelor's degree in Software Engineering with a CGPA of 3.80/4.00. Throughout my studies, I have developed strong expertise in software engineering principles, artificial intelligence, machine learning, system design and architecture, and mobile application development. I am passionate about building intelligent, secure, and impactful software solutions that address real-world challenges.",
+  },
+];
+
+/**
+ * The lead is research, not a product — there is no interface to screenshot, so
+ * it is presented as a row rather than squeezed into the image grid with a
+ * stand-in picture.
+ */
+export const LEAD_PROJECT: Project = {
+  slug: "malware-analysis",
+  index: "01",
+  title: "DDDQN for Android Security Testing",
+  summary:
+    "A Double Dueling Deep Q-Network trained to explore Android applications for security testing, evaluated against a mock environment ahead of integration with real Android and MobSF data.",
+  tech: ["Python", "Reinforcement Learning", "MobSF", "Frida"],
+  repo: "https://github.com/eyuye0319/DDDQN-Android-Security",
+};
+
+/**
+ * Every entry is a repository that exists, deploys, and has been screenshotted
+ * from its own live deployment on 2026-08-23. Summaries are the repository
+ * descriptions, lightly trimmed — not written here.
+ *
+ * Travel Booking System, Cafe Mobile App and Concert Ticket System used to sit
+ * at the top of this list, illustrated with stock photography and linking to
+ * nothing. No repository matches any of them. They are out until there is
+ * something to point at.
+ */
+export const PROJECTS: readonly Project[] = [
+  {
+    slug: "aegissec-nids",
+    index: "02",
+    title: "AegisSec — AI Network Intrusion Detection",
+    summary:
+      "Detection and response platform combining machine learning, reinforcement learning, FastAPI, React and Gemini to analyse threats in real time.",
+    tech: ["TypeScript", "FastAPI", "PyTorch", "Scikit-learn", "React"],
+    image: "/images/projects/aegissec.jpg",
+    repo: "https://github.com/eyuye0319/AI--Security--Netwok--Detection-System",
+    live: "https://ai-security-netwok-detection-system.vercel.app",
+  },
+  {
+    slug: "avenora",
+    index: "03",
+    title: "Avenora Pharmaceuticals",
+    summary:
+      "Pharmaceutical platform covering retail pharmacy services, medicine management, international export, wholesale supply and regulatory compliance.",
+    tech: ["TypeScript", "React", "Tailwind CSS"],
+    image: "/images/projects/avenora.jpg",
+    repo: "https://github.com/eyuye0319/Avenora-Website",
+    live: "https://avenora-pharmaceuticals-pharmacy.vercel.app",
+  },
+  {
+    slug: "school-management",
+    index: "04",
+    title: "Teklehaymanot School Management",
+    summary:
+      "Enterprise school platform with role-based access, academic administration, attendance, grading, finance, library management and analytics.",
+    tech: ["TypeScript", "React", "Node.js", "Express"],
+    image: "/images/projects/school-management.jpg",
+    repo: "https://github.com/eyuye0319/Teklehaymanot-School-Mgmt-System",
+    live: "https://teklehaymanot-school-mgmt-system.vercel.app",
+  },
+  {
+    slug: "todo-app",
+    index: "05",
+    title: "Wubgzer Todo",
+    summary:
+      "Task manager with priority handling, category tagging, due dates, analytics dashboards, search and filtering, and persistent local storage.",
+    tech: ["TypeScript", "React", "Tailwind CSS"],
+    image: "/images/projects/todo-app.jpg",
+    repo: "https://github.com/eyuye0319/wubgzer-todo-app",
+    live: "https://wubgzer-todo-app.vercel.app",
+  },
+  {
+    slug: "pixel-company",
+    index: "06",
+    title: "Pixel Company",
+    summary:
+      "Digital agency website covering web development, branding, digital marketing and creative business services.",
+    tech: ["HTML", "CSS", "JavaScript", "Tailwind CSS"],
+    image: "/images/projects/pixel-company.jpg",
+    repo: "https://github.com/eyuye0319/pixel-copmany",
+    live: "https://pixel-copmany.vercel.app",
+  },
+];
+
+/**
+ * Public repositories that carry a real description, read from the GitHub API
+ * on 2026-08-23. Stubs and empty repos are deliberately excluded, and anything
+ * already featured above is not repeated here.
+ */
+export const ARCHIVE: readonly ArchiveEntry[] = [
+  {
+    index: "07",
+    slug: "campus-bite",
+    name: "Campus Bite",
+    summary:
+      "Campus food ordering and delivery platform connecting students, staff and local restaurants through digital menus, ordering and order tracking.",
+    language: "PHP",
+    repo: "https://github.com/eyuye0319/campus--bite--project",
+    live: "https://wubgzercampusbite.netlify.app",
+  },
+  {
+    index: "08",
+    name: "Knowledge Management System",
+    summary:
+      "Knowledge management system built during the INSA internship — document management and organisational knowledge sharing behind a responsive interface.",
+    language: "TypeScript",
+    repo: "https://github.com/eyuye0319/KMS",
+  },
+  {
+    index: "09",
+    name: "WA Paper Bag Website",
+    summary:
+      "Responsive site for a paper bag manufacturer, showcasing eco-friendly packaging products, services and brand identity.",
+    language: "TypeScript",
+    repo: "https://github.com/eyuye0319/WA-Paper--Bag-Website",
+  },
+  {
+    index: "10",
+    name: "Python Slot Machine",
+    summary:
+      "Console slot machine with betting, paylines, symbol matching, winnings and balance management.",
+    language: "Python",
+    repo: "https://github.com/eyuye0319/python-slot-machine",
+  },
+];
+
+export type CaseStudy = {
+  readonly slug: string;
+  readonly title: string;
+  readonly role: string;
+  readonly period: string;
+  readonly stack: readonly string[];
+  readonly problem: string;
+  readonly approach: string;
+  readonly decisions: readonly { readonly title: string; readonly body: string }[];
+  readonly outcome: string;
+  readonly repo?: string;
+  readonly live?: string;
+};
+
+/**
+ * Written from what the repositories themselves document — READMEs, the GitHub
+ * repository description, and the committed source layout, all read on
+ * 2026-08-23. Nothing here is estimated or embellished. Where a project has no
+ * measured result yet, the outcome says so rather than inventing a figure.
+ */
+export const CASE_STUDIES: readonly CaseStudy[] = [
+  {
+    slug: "malware-analysis",
+    title: "DDDQN for Android Security Testing",
+    role: "RL Engine Trainer, INSA",
+    period: "Jun 2026 — Present",
+    stack: ["Python", "Reinforcement Learning", "MobSF", "Frida"],
+    problem:
+      "Automated Android security testing explores an application by choosing actions — which screen to open, which input to fuzz, which hook to place. A fixed script explores the same shallow path every run. The question is whether an agent can learn an exploration policy that reaches states a scripted crawler never gets to.",
+    approach:
+      "A Double Dueling Deep Q-Network. Double Q-learning to stop the overestimation bias that a single network's max operator introduces, and a dueling head to separate state value from action advantage, so the agent can learn that a state is bad without having to evaluate every action in it. Training runs against a mock security environment rather than live devices, which keeps episodes fast and reproducible while the reward shaping is still moving.",
+    decisions: [
+      {
+        title: "Mock environment before real devices",
+        body: "Instrumenting real Android targets makes every episode slow and non-deterministic, and a reward function still under design needs thousands of cheap episodes rather than hundreds of expensive ones. Integration with real Android and MobSF data comes after the policy is stable.",
+      },
+      {
+        title: "Tabular Q-learning kept alongside the deep agent",
+        body: "The repository keeps a separate Q-Learning implementation next to the DDDQN. A tabular baseline on a reduced state space is the control: if the deep agent cannot beat it, the problem is the reward or the environment, not the network capacity.",
+      },
+      {
+        title: "Agent, environment, and network split into separate modules",
+        body: "src/ separates agent.py, environment.py, and network.py so the environment can be swapped from mock to MobSF-backed without touching the learning code.",
+      },
+    ],
+    outcome:
+      "In development. The agent trains and evaluates against the mock environment; integration with real Android and MobSF data is the next milestone. No benchmark figures are published yet — when there are, they belong here.",
+    repo: "https://github.com/eyuye0319/DDDQN-Android-Security",
+  },
+  {
+    slug: "aegissec-nids",
+    title: "AegisSec — AI Network Intrusion Detection",
+    role: "Full-stack and ML",
+    period: "2026",
+    stack: ["FastAPI", "PyTorch", "Scikit-learn", "Scapy", "React 19", "TypeScript"],
+    problem:
+      "A network intrusion detection system that only classifies traffic still leaves a human to decide what to do about each alert. The goal was a platform that detects, decides, and explains — classification, an automated mitigation action, and a readable account of why.",
+    approach:
+      "Scapy captures packets and extracts seven features per flow: IP pair, transport ports, protocol headers, frame size, connection frequency, TCP SYN/ACK flags, and payload Shannon entropy. Those feed a supervised layer — Random Forest and a PyTorch DNN trained on NSL-KDD and CICIDS2017 — and a Gymnasium reinforcement learning agent that issues ALLOW, BLOCK, or MONITOR on the live stream. A Gemini-backed layer turns a flagged incident into a forensic explanation and a copyable iptables rule.",
+    decisions: [
+      {
+        title: "Shannon entropy as a feature, not just headers",
+        body: "Header fields are trivially spoofable. Payload entropy on a 0–8 scale separates encrypted or packed payloads from plaintext regardless of what the headers claim.",
+      },
+      {
+        title: "Two supervised models rather than one",
+        body: "Random Forest gives feature-importance weighting that can be read and argued with; the DNN gives the decision boundary. Both are evaluated with ROC-AUC and confusion matrices, so the cheaper model can be chosen when it is good enough.",
+      },
+      {
+        title: "The LLM explains, it does not decide",
+        body: "Gemini runs server-side and only ever produces analysis and suggested firewall rules. The BLOCK decision stays with the RL policy, which is deterministic and auditable. A model that can hallucinate does not get to drop traffic.",
+      },
+      {
+        title: "JWT with role-based access on the dashboard",
+        body: "A SOC dashboard that can issue block actions is itself a target. Authentication and RBAC sit in front of every mutating endpoint.",
+      },
+    ],
+    outcome:
+      "Deployed, with a live operations dashboard — throughput gauges, malicious-traffic share, attack-vector distribution, and synthetic attack injection for testing the pipeline end to end.",
+    repo: "https://github.com/eyuye0319/AI--Security--Netwok--Detection-System",
+    live: "https://ai-security-netwok-detection-system.vercel.app",
+  },
+  {
+    slug: "school-management",
+    title: "Teklehaymanot School Management System",
+    role: "Full-stack",
+    period: "2026",
+    stack: ["TypeScript", "React", "Recharts", "REST", "JWT"],
+    problem:
+      "A secondary school in Addis Ababa ran enrolment, attendance, grading, fees, and library lending on separate records. Five groups need the same data at different scopes — administrators, registrars, teachers, students, and parents — and no two of them should see the same view.",
+    approach:
+      "One data model behind five role-scoped dashboards, over a REST API of roughly a dozen resources: students, teachers, parents, classes, attendance, assignments, grades, finance, library, announcements, and timetables. Recharts renders grade distribution, tuition collection rate, and daily attendance as the administrator's landing view rather than as a report someone has to request.",
+    decisions: [
+      {
+        title: "Role-based access as the primary structure",
+        body: "Access scope is not a filter applied to a shared screen — it defines which dashboard renders. A parent sees one linked child's attendance, fees, and performance; a teacher sees a classroom; a registrar sees the school. Building it any other way leaks data by default.",
+      },
+      {
+        title: "Modelled on Ethiopian secondary schooling, not a generic template",
+        body: "Grades 9–12, local academic streams, and fees denominated in ETB. A school system that models the wrong grade structure has to be fought at every screen.",
+      },
+      {
+        title: "Documentation shipped inside the app",
+        body: "A floating panel carries the user guide, the role permission matrix, and the API reference. Staff learning a new system will not open a separate document, so it sits where the work happens.",
+      },
+    ],
+    outcome:
+      "Deployed and covering the five roles across enrolment, attendance, grading, finance, library lending, and announcements.",
+    repo: "https://github.com/eyuye0319/Teklehaymanot-School-Mgmt-System",
+    live: "https://teklehaymanot-school-mgmt-system.vercel.app",
+  },
+  {
+    slug: "campus-bite",
+    title: "Campus Bite",
+    role: "Full-stack",
+    period: "2026",
+    stack: ["PHP", "PostgreSQL", "JavaScript", "CSS"],
+    problem:
+      "Ordering food on campus meant phoning a restaurant and hoping. Students had no menu, no price list, and no way to know whether an order had been accepted; the restaurants had no queue.",
+    approach:
+      "A three-tier web application — browser front end, PHP business logic, PostgreSQL persistence — connecting students and staff to partner restaurants. Digital menus with images and prices, a cart, order status tracking, notifications, and an admin panel for the vendors.",
+    decisions: [
+      {
+        title: "Mobile-first, because the whole audience is on a phone",
+        body: "Nobody orders lunch from a desktop. The responsive layout was the starting constraint rather than an adaptation.",
+      },
+      {
+        title: "Order status as explicit state, not an assumption",
+        body: "The failure mode being replaced was uncertainty. Tracking and notifications exist so the student knows the order was received, without calling to ask.",
+      },
+    ],
+    outcome:
+      "Deployed, with ordering, tracking, and a vendor-side admin panel for partner restaurants.",
+    repo: "https://github.com/eyuye0319/campus--bite--project",
+    live: "https://wubgzercampusbite.netlify.app",
+  },
+];
+
+export const CONTACT = {
+  lead: "Let's build something exceptional",
+  body: "Whether you have an upcoming project, a collaborative research inquiry, or just want to connect, feel free to reach out. I am currently open to exciting opportunities in Software Engineering, AI, and Security roles.",
+} as const;

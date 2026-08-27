@@ -1,0 +1,430 @@
+@import "tailwindcss";
+
+/* next/font injects these at runtime. They MUST live in `@theme inline`, or
+   Tailwind copies the literal var() into its own :root and it self-references. */
+@theme inline {
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
+}
+
+/* Touch devices resolve :hover on tap and then keep it stuck until the next
+   tap elsewhere. Redefining the variants here gates every existing `hover:`
+   and `group-hover:` utility in one place instead of in ~40 class strings. */
+@custom-variant hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+@custom-variant group-hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:is(:where(.group):hover *) {
+      @slot;
+    }
+  }
+}
+
+@theme {
+  /* ── surface ramp ───────────────────────────────────────────────
+     Cool and near-achromatic (hue 265, chroma 0.004-0.010) so the amber
+     accent at hue 68 sits 197 degrees away and reads as a different
+     material rather than the same colour turned up. Lightness is stepped
+     evenly; chroma peaks mid-ramp and falls at both ends. */
+  --color-void: oklch(0.14 0.004 265);
+  --color-surface: oklch(0.19 0.006 265);
+  --color-raised: oklch(0.24 0.008 265);
+
+  /* `line` is decorative only — dividers, hairlines, grid gaps. Never text. */
+  --color-line: oklch(0.285 0.008 265);
+  /* `border` bounds interactive controls and must clear the WCAG 3:1
+     non-text minimum. Measured 3.18:1. This rung deliberately breaks the
+     even step — at a ramp-even 0.405 it falls to 2.2:1 and fails. */
+  --color-border: oklch(0.49 0.009 265);
+
+  /* Text ramp, measured against --color-void:
+     dim 4.74:1 (AA), muted 7.45:1, fg 17.72:1. */
+  --color-dim: oklch(0.585 0.01 265);
+  --color-muted: oklch(0.7 0.009 265);
+  --color-fg: oklch(0.96 0.004 265);
+
+  /* One accent. 10.02:1 on void, and always paired with --color-void as its
+     foreground. accent-dim carries link text at 5.13:1. */
+  --color-accent: oklch(0.79 0.145 68);
+  --color-accent-dim: oklch(0.61 0.11 68);
+
+  /* Semantic state. Error used to borrow the brand accent, which made
+     "you are here" and "you are wrong" the same colour. */
+  --color-danger: oklch(0.645 0.18 25);
+  --color-success: oklch(0.7 0.145 155);
+
+  /* ── type ─────────────────────────────────────────────────────
+     Sized to the antislop scale: hero 44-72px, h1 32-52, h2 28-36,
+     h3 20-24. Headings were previously running to 80-108px. */
+  --text-2xs: 0.75rem;
+  --text-2xs--line-height: 1.35;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.6;
+  --text-base: 1rem;
+  --text-base--line-height: 1.65;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.6;
+  --text-xl: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+  --text-xl--line-height: 1.45;
+  --text-2xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-2xl--line-height: 1.3;
+  --text-3xl: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
+  --text-3xl--line-height: 1.15;
+  --text-4xl: clamp(2rem, 1.6rem + 1.8vw, 3.25rem);
+  --text-4xl--line-height: 1.05;
+  --text-5xl: clamp(2.75rem, 1.6rem + 4.2vw, 4.5rem);
+  --text-5xl--line-height: 0.98;
+
+  /* ── motion ─────────────────────────────────────────────────── */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-void);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-void);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+
+  /* Focus rings come from :focus-visible only — never suppress them. */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  h1 {
+    font-weight: 300;
+  }
+  h2 {
+    font-weight: 400;
+  }
+  h3,
+  h4 {
+    font-weight: 500;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-void);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-line);
+    border: 3px solid var(--color-void);
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-dim);
+  }
+}
+
+@layer components {
+  /* Archivo carries a wdth axis. Headlines run expanded; nothing else does. */
+  .font-expanded {
+    font-variation-settings: "wdth" 112;
+  }
+
+  /* Section gutter. One definition, used by every section. */
+  .shell {
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.5rem, 4.5vw, 4rem);
+  }
+
+  /* Mono eyebrow: "01 — About" */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-dim);
+  }
+
+  .rule {
+    height: 1px;
+    width: 100%;
+    background-color: var(--color-line);
+  }
+
+  /* Prose measure. Baseline is 45-75ch; cap in ch, not rem, so it holds
+     as the base size changes. */
+  .measure {
+    max-width: 66ch;
+  }
+  .measure-tight {
+    max-width: 54ch;
+  }
+}
+
+@layer components {
+  /* Section entry reveal. The one thing here Tailwind has no utility for is
+     animation-timeline, so it lives in CSS rather than a class string.
+
+     Guarded twice on purpose. @supports because Firefox stable still keeps
+     scroll-driven animations behind a flag as of 152 — without the guard its
+     users would sit looking at opacity-0 forever. The default state is
+     visible and this is pure enhancement. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        animation: reveal 400ms var(--ease-expo) both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 45%;
+      }
+    }
+  }
+}
+
+@keyframes intro-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes intro-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Translated fully off-screen as well as hidden, so it cannot cover or
+   intercept anything even if visibility lags a frame. */
+@keyframes intro-lift {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer components {
+  /* Brand intro curtain. Shown once per session.
+
+     The animation is pure CSS and runs on its own, which is the safety
+     property that matters: with JavaScript disabled the curtain still lifts
+     after ~950ms instead of trapping the page behind it. Script only ever
+     suppresses it, never drives it.
+
+     Nothing here claims to measure progress — a bar or percentage would be
+     pretending to track work that is not happening. */
+  .intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    /* Centring lives here rather than as Tailwind `flex`: that utility sits in
+       @layer utilities, which outranks this layer whatever the specificity, so
+       it silently defeated the display:none suppression below. */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-void);
+    animation: intro-lift 430ms var(--ease-expo) 520ms forwards;
+  }
+  .intro-word {
+    animation: intro-wipe 420ms var(--ease-expo) both;
+  }
+  .intro-rule {
+    display: block;
+    height: 1px;
+    background-color: var(--color-accent);
+    transform-origin: left center;
+    animation: intro-draw 420ms var(--ease-expo) 100ms both;
+  }
+
+  /* Repeat visit, or the visitor skipped it. */
+  html[data-intro="done"] .intro {
+    display: none;
+  }
+
+  /* The global reduced-motion block already collapses the durations; this
+     removes the curtain outright rather than flashing it for a frame. */
+  @media (prefers-reduced-motion: reduce) {
+    .intro {
+      display: none;
+    }
+  }
+
+  /* Contribution cell tooltip. GitHub shows a styled bubble instantly; the
+     native title attribute waits about a second and renders in OS chrome, so
+     this rebuilds it on our tokens. Pure CSS — no tooltip library, no JS.
+
+     The scroll container clips vertically (overflow-x: auto forces it), so the
+     grid carries top padding to give the first row's bubble somewhere to go. */
+  .contrib-day {
+    position: relative;
+  }
+  .contrib-day::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 0.4rem);
+    left: 50%;
+    translate: -50% 0;
+    z-index: 20;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 120ms var(--ease-expo);
+    background-color: var(--color-raised);
+    border: 1px solid var(--color-border);
+    color: var(--color-fg);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.45;
+    padding: 0.25rem 0.5rem;
+  }
+  .contrib-day::before {
+    content: "";
+    position: absolute;
+    bottom: calc(100% + 0.15rem);
+    left: 50%;
+    translate: -50% 0;
+    z-index: 21;
+    border: 0.25rem solid transparent;
+    border-top-color: var(--color-border);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 120ms var(--ease-expo);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .contrib-day:hover::after,
+    .contrib-day:hover::before {
+      opacity: 1;
+    }
+  }
+
+  /* Clear glass (iOS 26 Liquid Glass) on the floating header island.
+     Two parts: the SVG displacement filter in layout.tsx, and the cascade
+     below — the second backdrop-filter only parses in Chromium, so Safari
+     and Firefox keep the frosted fallback above it with no JS detection.
+
+     The tint is heavier than the stock recipe because this glass sits over a
+     near-black page and carries real nav text: project thumbnails scrolling
+     underneath would otherwise push --color-dim below its 4.5:1 floor. */
+  .glass-clear {
+    position: relative;
+    isolation: isolate;
+    background: color-mix(in oklab, var(--color-void) 68%, transparent);
+    border: 1px solid oklch(1 0 0 / 0.1);
+    box-shadow: 0 8px 32px oklch(0 0 0 / 0.45);
+    backdrop-filter: blur(12px) saturate(150%);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+  }
+  .glass-clear {
+    backdrop-filter: url(#glass-distortion) blur(3px) saturate(150%);
+  }
+  /* Specular rim — the light catching the lens edge. Dialled well below the
+     stock 0.70/0.30 white, which reads as a chrome bezel on a dark page. */
+  .glass-clear::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow:
+      inset 1px 1px 1px oklch(1 0 0 / 0.18),
+      inset -1px -1px 1px oklch(1 0 0 / 0.06);
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .glass-clear {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: var(--color-void);
+      border-color: var(--color-line);
+    }
+  }
+}
+
+/* Reduced motion. The site has no entrance animation at all, so this only
+   needs to neutralise hover/focus transitions and native smooth scrolling. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

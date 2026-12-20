@@ -116,9 +116,9 @@ export function Work(): React.ReactNode {
         })}
       </ul>
 
-      {/* Research, not a product. There is no interface to capture, so it leads
-          as a row instead of being forced into the grid behind a stand-in
-          picture — which is what the stock photography here used to be. */}
+      {/* Research, not a product. There is no interface to capture, so it sits
+          as a row after the grid instead of being forced into it behind a
+          stand-in picture — which is what the stock photography here used to be. */}
       <article className="mt-14 grid gap-x-8 gap-y-4 border-y border-line py-8 md:grid-cols-12">
         <div className="flex items-baseline gap-3 md:col-span-4">
           <span className="font-mono text-2xs tabular-nums text-dim">{LEAD_PROJECT.index}</span>

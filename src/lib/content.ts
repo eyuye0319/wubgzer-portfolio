@@ -449,7 +449,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
   {
     slug: "kelela",
     title: "Kelela — GBV Reporting and Survivor Support",
-    role: "Team NEXORITHM, BRUH-ENAT Women's Tech Innovation Hackathon",
+    role: "Full-stack, sole developer for Team NEXORITHM at the BRUH-ENAT Women's Tech Innovation Hackathon",
     period: "2026",
     stack: ["React 19", "Vite", "Tailwind CSS", "Node.js", "Express", "PostgreSQL", "Gemini API"],
     problem:

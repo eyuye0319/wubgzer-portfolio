@@ -275,7 +275,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: "aegissec-nids",
-    index: "02",
+    index: "05",
     title: "AegisSec — AI Network Intrusion Detection",
     summary:
       "Detection and response platform combining machine learning, reinforcement learning, FastAPI, React and Gemini to analyse threats in real time.",
@@ -286,7 +286,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: "todo-app",
-    index: "05",
+    index: "06",
     title: "Wubgzer Todo",
     summary:
       "Task manager with priority handling, category tagging, due dates, analytics dashboards, search and filtering, and persistent local storage.",

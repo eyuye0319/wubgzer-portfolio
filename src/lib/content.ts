@@ -295,17 +295,6 @@ export const PROJECTS: readonly Project[] = [
     repo: "https://github.com/eyuye0319/wubgzer-todo-app",
     live: "https://wubgzer-todo-app.vercel.app",
   },
-  {
-    slug: "pixel-company",
-    index: "06",
-    title: "Pixel Company",
-    summary:
-      "Digital agency website covering web development, branding, digital marketing and creative business services.",
-    tech: ["HTML", "CSS", "JavaScript", "Tailwind CSS"],
-    image: "/images/projects/pixel-company.jpg",
-    repo: "https://github.com/eyuye0319/pixel-copmany",
-    live: "https://pixel-copmany.vercel.app",
-  },
 ];
 
 /**
@@ -322,6 +311,15 @@ export const ARCHIVE: readonly ArchiveEntry[] = [
     language: "TypeScript",
     repo: "https://github.com/eyuye0319/Avenora-Website",
     live: "https://avenora-pharmaceuticals-pharmacy.vercel.app",
+  },
+  {
+    index: "07",
+    name: "Pixel Company",
+    summary:
+      "Digital agency website covering web development, branding, digital marketing and creative business services.",
+    language: "JavaScript",
+    repo: "https://github.com/eyuye0319/pixel-copmany",
+    live: "https://pixel-copmany.vercel.app",
   },
   {
     index: "07",

@@ -270,8 +270,9 @@ export const LEAD_PROJECT: Project = {
  * Every entry is a repository that exists, deploys, and has been screenshotted
  * from its own live deployment (ChatGPT Clone, ZemaHub and Kelela on
  * 2026-12-20, the rest on 2026-08-23). The ChatGPT Clone image is the owner's
- * own screenshot of a signed-in chat in the light theme, extended vertically
- * with the app's own background to fit 16:10. Summaries are the repository descriptions and READMEs, lightly
+ * own screenshot of a signed-in chat in the light theme, and Wubgzer Todo's is
+ * the owner's light-theme screenshot too; both are extended with the app's own
+ * background to fit 16:10. Summaries are the repository descriptions and READMEs, lightly
  * trimmed — not written here.
  *
  * The order is the owner's: ChatGPT Clone, ZemaHub, Kelela, Teklehaymanot,

@@ -230,6 +230,17 @@ export const LEAD_PROJECT: Project = {
  */
 export const PROJECTS: readonly Project[] = [
   {
+    slug: "chatgpt-clone",
+    index: "01",
+    title: "ChatGPT Clone",
+    summary:
+      "AI chat assistant for programming and IT questions, with multiple chats, chat history, file attachments, streaming answers and a Node.js, Express and MySQL backend on the Gemini API.",
+    tech: ["React", "Node.js", "Express", "MySQL", "Gemini API"],
+    image: "/images/projects/chatgpt-clone.jpg",
+    repo: "https://github.com/eyuye0319/chatgpt-clone-project",
+    live: "https://chatgpt-clone-evangadi.vercel.app",
+  },
+  {
     slug: "aegissec-nids",
     index: "02",
     title: "AegisSec — AI Network Intrusion Detection",

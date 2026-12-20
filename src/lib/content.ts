@@ -214,6 +214,7 @@ export const TIMELINE: readonly TimelineEntry[] = [
 ];
 
 /**
+ * Shown on the resume only, not the main page, by the owner's choice.
  * Transcribed from the certificates themselves, newest first. Each links to
  * its own file, and to the issuer's verification page where one exists. The
  * wording describes what the certificate is — completion or participation —

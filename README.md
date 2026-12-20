@@ -10,7 +10,7 @@ Personal portfolio of Wubgzer Alemayehu, Software Engineer and Full Stack Develo
 - **Case studies** — longer write-ups at `/work/<slug>` for ChatGPT Clone, ZemaHub, Kelela, Teklehaymanot, AegisSec, DDDQN and Campus Bite.
 - **About, Skills, Experience and Contact** sections.
 - **GitHub contributions** — a live calendar read from GitHub and refreshed hourly.
-- **Resume** — a printable resume at `/resume`.
+- **Resume** — a printable resume at `/resume`, including certifications (files in `public/certificates/`).
 
 ## Tech stack
 

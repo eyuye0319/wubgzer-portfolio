@@ -48,3 +48,18 @@ Every string on the site lives in [`src/lib/content.ts`](src/lib/content.ts): th
 - **Research row** — `LEAD_PROJECT`, shown after the featured grid.
 - **Archive** — `ARCHIVE`, the shorter list of other public repositories.
 - **Case studies** — `CASE_STUDIES`. A project whose `slug` matches a case study gets a "Read the case study" link and its own page.
+
+## Project structure
+
+```
+src/
+  app/              routes: home, /resume, /work/[slug], OG image, sitemap, robots
+  components/
+    chrome/         intro and navigation
+    sections/       Hero, Glance, Work, About, Skills, Experience, Contact, Footer
+    ui/             small shared pieces (icons, copy field, local time)
+  lib/
+    content.ts      all site copy
+    github.ts       reads the public GitHub contribution calendar
+public/images/      profile photo and project screenshots
+```

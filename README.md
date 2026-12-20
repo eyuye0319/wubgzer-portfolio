@@ -39,3 +39,12 @@ Other scripts:
 | `pnpm lint` | Biome check |
 | `pnpm lint:fix` | Biome check with fixes applied |
 | `pnpm typecheck` | TypeScript check without emitting files |
+
+## Editing content
+
+Every string on the site lives in [`src/lib/content.ts`](src/lib/content.ts): the bio, roles, skills, timeline, projects, archive and case studies. Change the text there; the components only lay it out.
+
+- **Featured projects** — `PROJECTS`. Order in the array is the order on the page. Each project needs a 1600×1000 screenshot in `public/images/projects/`.
+- **Research row** — `LEAD_PROJECT`, shown after the featured grid.
+- **Archive** — `ARCHIVE`, the shorter list of other public repositories.
+- **Case studies** — `CASE_STUDIES`. A project whose `slug` matches a case study gets a "Read the case study" link and its own page.

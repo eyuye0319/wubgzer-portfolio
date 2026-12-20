@@ -73,3 +73,8 @@ The site deploys on Vercel. Set one environment variable (see [`.env.example`](.
 | `NEXT_PUBLIC_SITE_URL` | Public origin, used for canonical URLs, the sitemap and Open Graph images. Defaults to `https://wubgzer-portfolio.vercel.app`. |
 
 The GitHub contribution calendar needs no token: it reads the public profile page and is cached for an hour.
+
+## Contact
+
+- GitHub: [@eyuye0319](https://github.com/eyuye0319)
+- Email: wubgzeralemayehu18@gmail.com

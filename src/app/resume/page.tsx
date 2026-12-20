@@ -24,8 +24,8 @@ export const metadata: Metadata = {
 const WORK = TIMELINE.filter((entry) => entry.kind === "work");
 const EDUCATION = TIMELINE.filter((entry) => entry.kind === "education");
 
-/** The lead project first, then anything with a case study or a deployment. */
-const SELECTED = [LEAD_PROJECT, ...PROJECTS];
+/** The featured projects in page order, then the research project. */
+const SELECTED = [...PROJECTS, LEAD_PROJECT];
 const STUDY_SLUGS = new Set(CASE_STUDIES.map((study) => study.slug));
 
 function bare(url: string): string {

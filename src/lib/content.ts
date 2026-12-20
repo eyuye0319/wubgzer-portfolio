@@ -306,7 +306,8 @@ export const PROJECTS: readonly Project[] = [
 /**
  * Public repositories that carry a real description, read from the GitHub API
  * on 2026-08-23. Stubs and empty repos are deliberately excluded, and anything
- * already featured above is not repeated here.
+ * already featured above is not repeated here. Avenora and Pixel Company were
+ * featured until 2026-12-20 and lead the list, with their live sites kept.
  */
 export const ARCHIVE: readonly ArchiveEntry[] = [
   {

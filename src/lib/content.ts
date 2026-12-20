@@ -383,11 +383,11 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
   {
     slug: "chatgpt-clone",
     title: "ChatGPT Clone",
-    role: "Backend and AI integration",
+    role: "Full-stack",
     period: "2026",
     stack: ["Node.js", "Express", "MySQL", "Gemini API", "React", "Vite"],
     problem:
-      "An Evangadi Education assignment: the React frontend was provided, and the job was everything behind it. A chat interface needs an API that stores conversations, calls a language model, and keeps each user's chats private — and this assistant had to stay on topic, answering programming, software engineering, computer science and IT questions only.",
+      "Built for an Evangadi Education assignment: a ChatGPT-style app, from the React interface to the API and database behind it. A chat interface needs an API that stores conversations, calls a language model, and keeps each user's chats private — and this assistant had to stay on topic, answering programming, software engineering, computer science and IT questions only.",
     approach:
       "A Node.js and Express API split into routes, controllers, models and services, over MySQL. The Gemini service carries the system instruction that keeps answers on topic, and answers stream to the browser piece by piece. On top of the core chat the backend supports multiple chats, projects, file attachments, message versions for edit and regenerate, archived chats, read-only shared links, and accounts.",
     decisions: [

@@ -220,8 +220,14 @@ export const LEAD_PROJECT: Project = {
 
 /**
  * Every entry is a repository that exists, deploys, and has been screenshotted
- * from its own live deployment on 2026-08-23. Summaries are the repository
- * descriptions, lightly trimmed — not written here.
+ * from its own live deployment (ChatGPT Clone, ZemaHub and Kelela on
+ * 2026-12-20, the rest on 2026-08-23). The ChatGPT Clone image is the chat
+ * screenshot from its own repository, since a fresh deployment opens on an
+ * empty chat. Summaries are the repository descriptions and READMEs, lightly
+ * trimmed — not written here.
+ *
+ * The order is the owner's: ChatGPT Clone, ZemaHub, Kelela, Teklehaymanot,
+ * AegisSec, Wubgzer Todo. Avenora and Pixel Company moved to the archive.
  *
  * Travel Booking System, Cafe Mobile App and Concert Ticket System used to sit
  * at the top of this list, illustrated with stock photography and linking to

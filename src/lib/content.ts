@@ -375,8 +375,8 @@ export type CaseStudy = {
 
 /**
  * Written from what the repositories themselves document — READMEs, the GitHub
- * repository description, and the committed source layout, all read on
- * 2026-08-23. Nothing here is estimated or embellished. Where a project has no
+ * repository description, and the committed source layout, read on 2026-08-23
+ * (ChatGPT Clone, ZemaHub and Kelela on 2026-12-20). Nothing here is estimated or embellished. Where a project has no
  * measured result yet, the outcome says so rather than inventing a figure.
  */
 export const CASE_STUDIES: readonly CaseStudy[] = [

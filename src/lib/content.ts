@@ -75,7 +75,7 @@ export const PERSON = {
     "Software Engineer",
     "AI Enthusiast",
     "Cybersecurity Researcher",
-    "Aspiring Full Stack Developer",
+    "Full Stack Developer",
   ],
   bio: "Software Engineer, AI Enthusiast, and Cybersecurity Researcher. My work sits at the intersection of AI modeling, secure web systems, and full-stack architecture. I focus on complex computational problems and on accessible user interfaces.",
   facts: [

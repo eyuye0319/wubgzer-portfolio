@@ -285,17 +285,6 @@ export const PROJECTS: readonly Project[] = [
     live: "https://ai-security-netwok-detection-system.vercel.app",
   },
   {
-    slug: "avenora",
-    index: "03",
-    title: "Avenora Pharmaceuticals",
-    summary:
-      "Pharmaceutical platform covering retail pharmacy services, medicine management, international export, wholesale supply and regulatory compliance.",
-    tech: ["TypeScript", "React", "Tailwind CSS"],
-    image: "/images/projects/avenora.jpg",
-    repo: "https://github.com/eyuye0319/Avenora-Website",
-    live: "https://avenora-pharmaceuticals-pharmacy.vercel.app",
-  },
-  {
     slug: "todo-app",
     index: "05",
     title: "Wubgzer Todo",
@@ -325,6 +314,15 @@ export const PROJECTS: readonly Project[] = [
  * already featured above is not repeated here.
  */
 export const ARCHIVE: readonly ArchiveEntry[] = [
+  {
+    index: "07",
+    name: "Avenora Pharmaceuticals",
+    summary:
+      "Pharmaceutical platform covering retail pharmacy services, medicine management, international export, wholesale supply and regulatory compliance.",
+    language: "TypeScript",
+    repo: "https://github.com/eyuye0319/Avenora-Website",
+    live: "https://avenora-pharmaceuticals-pharmacy.vercel.app",
+  },
   {
     index: "07",
     slug: "campus-bite",

@@ -414,6 +414,39 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     live: "https://chatgpt-clone-evangadi.vercel.app",
   },
   {
+    slug: "zemahub",
+    title: "ZemaHub",
+    role: "Full-stack",
+    period: "2026",
+    stack: ["TypeScript", "React", "Vite", "Express", "MongoDB", "Gemini API"],
+    problem:
+      "Ethiopian Orthodox Tewahedo mezmur, St. Yared chants and spiritual films are spread across YouTube channels with titles mostly in Amharic, and there is no single place to search them by feast, singer or language. ZemaHub collects them into one bilingual catalog for discovering, streaming and preserving them.",
+    approach:
+      "A React and Vite front end over an Express REST API, with runtime data in MongoDB. Each catalog entry links to a real YouTube upload with Amharic and English titles and descriptions, credited to its source channel. The site adds a church calendar, lyrics, favourites, accounts, comments, sharing, and an AI assistant powered by Google Gemini.",
+    decisions: [
+      {
+        title: "Today in the church calendar",
+        body: "The home page shows today's Ethiopian date, the feast or monthly commemoration, the fast being kept and a countdown to the next major feast, with mezmur and films that fit the day. Fasika and the feasts that depend on it are calculated for every year, from data kept in one file so it can be checked and corrected.",
+      },
+      {
+        title: "Lyrics are never generated",
+        body: "Mezmur carry their real lyrics, added by admins. The assistant can name the mezmur a quoted line comes from, but it does not write lyrics of its own.",
+      },
+      {
+        title: "An assistant that recommends from the catalog",
+        body: "The Gemini assistant answers in Amharic or English, typed or spoken, and returns mezmur and films from the catalog as playable cards. The key stays on the server, and rate limits per visitor and per site keep it inside the free quota.",
+      },
+      {
+        title: "AI drafts, admins decide",
+        body: "In the admin dashboard, pasting a YouTube link shows the video's real title and channel and warns about duplicates. Fill in with AI drafts the bilingual entry for the admin to check, and flags videos that may not be Orthodox content.",
+      },
+    ],
+    outcome:
+      "Live on Render with MongoDB Atlas, holding 47 mezmur and 25 spiritual films. It installs as an app and keeps working on a weak connection. An Android app in Expo shares the same API and is paused until device testing is possible.",
+    repo: "https://github.com/eyuye0319/zemahub",
+    live: "https://zemahub-orthodox.onrender.com",
+  },
+  {
     slug: "malware-analysis",
     title: "DDDQN for Android Security Testing",
     role: "RL Engine Trainer, INSA",

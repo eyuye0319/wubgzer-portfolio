@@ -228,7 +228,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
     date: "Dec 2026",
     detail:
       "Certificate of participation. Technology against gender-based violence in Ethiopia; the hackathon where Kelela was built.",
-    file: "/certificates/bruh-enat-hackathon-2026.pdf",
+    file: "/certificates/bruh-enat-hackathon-2026.jpg",
     slug: "kelela",
   },
   {
@@ -238,7 +238,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
     date: "Dec 2026",
     detail:
       "Five-week course, October to November 2026: AI foundations and applications, ethics and bias, AI power and trust in society, and responsible AI design. Certificate ID P9ESLYcUAs.",
-    file: "/certificates/cveinai-unipd-2026.pdf",
+    file: "/certificates/cveinai-unipd-2026.jpg",
     verify: "https://elearning.unipd.it/dlm/mod/customcert/verify_certificate.php?contextid=706938",
   },
   {

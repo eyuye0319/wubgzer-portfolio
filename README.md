@@ -2,7 +2,7 @@
 
 Personal portfolio of Wubgzer Alemayehu, Software Engineer and Full Stack Developer in Addis Ababa, Ethiopia.
 
-**Live site:** https://wubgzer-portfolio.vercel.app
+**Live site:** https://www.wubgzer.dev
 
 ## What's on the site
 
@@ -70,7 +70,7 @@ The site deploys on Vercel. Set one environment variable (see [`.env.example`](.
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Public origin, used for canonical URLs, the sitemap and Open Graph images. Defaults to `https://wubgzer-portfolio.vercel.app`. |
+| `NEXT_PUBLIC_SITE_URL` | Public origin, used for canonical URLs, the sitemap and Open Graph images. Defaults to `https://www.wubgzer.dev`. |
 
 The GitHub contribution calendar needs no token: it reads the public profile page and is cached for an hour.
 

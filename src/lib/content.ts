@@ -67,7 +67,7 @@ export type Certification = {
 };
 
 export const SITE = {
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://wubgzer-portfolio.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.wubgzer.dev",
   name: "Wubgzer Alemayehu",
   shortName: "WUBGZER",
   role: "Software Engineer",

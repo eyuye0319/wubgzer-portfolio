@@ -204,9 +204,9 @@ export const TIMELINE: readonly TimelineEntry[] = [
 ];
 
 /**
- * The lead is research, not a product — there is no interface to screenshot, so
- * it is presented as a row rather than squeezed into the image grid with a
- * stand-in picture.
+ * Research, not a product — there is no interface to screenshot, so it is
+ * presented as a row after the featured projects rather than squeezed into the
+ * image grid with a stand-in picture. The name is kept from when it led the list.
  */
 export const LEAD_PROJECT: Project = {
   slug: "malware-analysis",

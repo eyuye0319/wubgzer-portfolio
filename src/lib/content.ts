@@ -291,7 +291,7 @@ export const PROJECTS: readonly Project[] = [
     summary:
       "AI chat assistant for programming and IT questions, with multiple chats, chat history, file attachments, streaming answers and a Node.js, Express and MySQL backend on the Gemini API.",
     tech: ["React", "Node.js", "Express", "MySQL", "Gemini API"],
-    image: "/images/projects/chatgpt-clone.jpg",
+    image: "/images/projects/chatgpt-clone-light.jpg",
     repo: "https://github.com/eyuye0319/chatgpt-clone-project",
     live: "https://chatgpt-clone-evangadi.vercel.app",
   },
@@ -346,7 +346,7 @@ export const PROJECTS: readonly Project[] = [
     summary:
       "Task manager with priority handling, category tagging, due dates, analytics dashboards, search and filtering, and persistent local storage.",
     tech: ["TypeScript", "React", "Tailwind CSS"],
-    image: "/images/projects/todo-app.jpg",
+    image: "/images/projects/todo-app-light.jpg",
     repo: "https://github.com/eyuye0319/wubgzer-todo-app",
     live: "https://wubgzer-todo-app.vercel.app",
   },

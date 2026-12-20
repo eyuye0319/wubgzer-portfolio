@@ -46,39 +46,9 @@ export function Work(): React.ReactNode {
     <section id="work" className="shell scroll-mt-28 pb-20 pt-12 md:pb-28 md:pt-16">
       <SectionHeading title="Work" className="reveal" />
 
-      {/* Research, not a product. There is no interface to capture, so it leads
-          as a row instead of being forced into the grid behind a stand-in
-          picture — which is what the stock photography here used to be. */}
-      <article className="mt-10 grid gap-x-8 gap-y-4 border-y border-line py-8 md:grid-cols-12">
-        <div className="flex items-baseline gap-3 md:col-span-4">
-          <span className="font-mono text-2xs tabular-nums text-dim">{LEAD_PROJECT.index}</span>
-          <h3 className="font-display text-2xl tracking-tight">
-            <Link
-              href={`/work/${LEAD_PROJECT.slug}`}
-              className="transition-colors duration-150 hover:text-accent"
-            >
-              {LEAD_PROJECT.title}
-            </Link>
-          </h3>
-        </div>
-
-        <div className="flex flex-col gap-4 md:col-span-8">
-          <p className="measure text-base leading-relaxed text-muted">{LEAD_PROJECT.summary}</p>
-          <ul className="flex flex-wrap gap-1.5">
-            {LEAD_PROJECT.tech.map((tech) => (
-              <Chip key={tech} label={tech} />
-            ))}
-          </ul>
-          <div className="flex flex-wrap items-center gap-x-6">
-            <StudyLink slug={LEAD_PROJECT.slug} />
-            {LEAD_PROJECT.repo && <LiveLink href={LEAD_PROJECT.repo} label="Source" />}
-          </div>
-        </div>
-      </article>
-
       {/* Two columns, not three: these are real interface screenshots now, and a
           dashboard at 30vw is unreadable. */}
-      <ul className="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-2">
+      <ul className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-2">
         {PROJECTS.map((project) => {
           const hasStudy = STUDY_SLUGS.has(project.slug);
           return (
@@ -145,6 +115,36 @@ export function Work(): React.ReactNode {
           );
         })}
       </ul>
+
+      {/* Research, not a product. There is no interface to capture, so it leads
+          as a row instead of being forced into the grid behind a stand-in
+          picture — which is what the stock photography here used to be. */}
+      <article className="mt-14 grid gap-x-8 gap-y-4 border-y border-line py-8 md:grid-cols-12">
+        <div className="flex items-baseline gap-3 md:col-span-4">
+          <span className="font-mono text-2xs tabular-nums text-dim">{LEAD_PROJECT.index}</span>
+          <h3 className="font-display text-2xl tracking-tight">
+            <Link
+              href={`/work/${LEAD_PROJECT.slug}`}
+              className="transition-colors duration-150 hover:text-accent"
+            >
+              {LEAD_PROJECT.title}
+            </Link>
+          </h3>
+        </div>
+
+        <div className="flex flex-col gap-4 md:col-span-8">
+          <p className="measure text-base leading-relaxed text-muted">{LEAD_PROJECT.summary}</p>
+          <ul className="flex flex-wrap gap-1.5">
+            {LEAD_PROJECT.tech.map((tech) => (
+              <Chip key={tech} label={tech} />
+            ))}
+          </ul>
+          <div className="flex flex-wrap items-center gap-x-6">
+            <StudyLink slug={LEAD_PROJECT.slug} />
+            {LEAD_PROJECT.repo && <LiveLink href={LEAD_PROJECT.repo} label="Source" />}
+          </div>
+        </div>
+      </article>
 
       <h3 className="eyebrow mt-20 text-muted">Archive — public repositories</h3>
       <ol className="relative mt-6 border-t border-line">

@@ -51,6 +51,21 @@ export type ArchiveEntry = {
   readonly live?: string;
 };
 
+export type Certification = {
+  readonly id: string;
+  readonly title: string;
+  readonly issuer: string;
+  /** Month and year, as printed on the certificate. */
+  readonly date: string;
+  readonly detail: string;
+  /** The certificate file under public/certificates. */
+  readonly file: string;
+  /** The issuer's own verification page, when there is one. */
+  readonly verify?: string;
+  /** A case study the certificate relates to. */
+  readonly slug?: string;
+};
+
 export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://wubgzer-portfolio.vercel.app",
   name: "Wubgzer Alemayehu",
@@ -195,6 +210,43 @@ export const TIMELINE: readonly TimelineEntry[] = [
     role: "Bachelor of Science in Software Engineering",
     org: "Adama Science and Technology University (ASTU)",
     body: "Pursuing a Bachelor's degree in Software Engineering with a CGPA of 3.80/4.00. Throughout my studies, I have developed strong expertise in software engineering principles, artificial intelligence, machine learning, system design and architecture, and mobile application development. I am passionate about building intelligent, secure, and impactful software solutions that address real-world challenges.",
+  },
+];
+
+/**
+ * Transcribed from the certificates themselves, newest first. Each links to
+ * its own file, and to the issuer's verification page where one exists. The
+ * wording describes what the certificate is — completion or participation —
+ * rather than repeating the certificate's own praise.
+ */
+export const CERTIFICATIONS: readonly Certification[] = [
+  {
+    id: "bruh-enat-hackathon",
+    title: "BRUH-Enat Women's Tech Innovation Hackathon 2026",
+    issuer: "BRUH-Enat with ALX Ethiopia, MInT, UN Women Ethiopia and Enat Bank",
+    date: "Dec 2026",
+    detail:
+      "Certificate of participation. Technology against gender-based violence in Ethiopia; the hackathon where Kelela was built.",
+    file: "/certificates/bruh-enat-hackathon-2026.pdf",
+    slug: "kelela",
+  },
+  {
+    id: "cveinai",
+    title: "Exploring Artificial Intelligence from African and European Perspectives",
+    issuer: "University of Padova — Critical Virtual Exchange in AI (CVEinAI), Erasmus+",
+    date: "Dec 2026",
+    detail:
+      "Five-week course, October to November 2026: AI foundations and applications, ethics and bias, AI power and trust in society, and responsible AI design. Certificate ID P9ESLYcUAs.",
+    file: "/certificates/cveinai-unipd-2026.pdf",
+    verify: "https://elearning.unipd.it/dlm/mod/customcert/verify_certificate.php?contextid=706938",
+  },
+  {
+    id: "elevate-skill",
+    title: "Industry-Ready Web Development Expert",
+    issuer: "Elevate Skill PLC",
+    date: "May 2026",
+    detail: "Program completion in full-stack web development: frontend, backend and databases.",
+    file: "/certificates/elevate-skill-web-development-2026.jpg",
   },
 ];
 

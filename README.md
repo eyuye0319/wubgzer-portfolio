@@ -11,3 +11,12 @@ Personal portfolio of Wubgzer Alemayehu, Software Engineer and Full Stack Develo
 - **About, Skills, Experience and Contact** sections.
 - **GitHub contributions** — a live calendar read from GitHub and refreshed hourly.
 - **Resume** — a printable resume at `/resume`.
+
+## Tech stack
+
+- [Next.js 16](https://nextjs.org) (App Router, static generation with hourly revalidation)
+- React 19 and TypeScript
+- Tailwind CSS v4
+- [Biome](https://biomejs.dev) for linting and formatting
+- Vercel Analytics and Speed Insights
+- Deployed on Vercel

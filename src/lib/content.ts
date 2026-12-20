@@ -71,12 +71,7 @@ export const PERSON = {
   cgpa: "3.80",
   cgpaScale: "4.00",
   timezone: "Africa/Addis_Ababa",
-  roles: [
-    "Software Engineer",
-    "AI Enthusiast",
-    "Cybersecurity Researcher",
-    "Full Stack Developer",
-  ],
+  roles: ["Software Engineer", "AI Enthusiast", "Cybersecurity Researcher", "Full Stack Developer"],
   bio: "Software Engineer, AI Enthusiast, and Cybersecurity Researcher. My work sits at the intersection of AI modeling, secure web systems, and full-stack architecture. I focus on complex computational problems and on accessible user interfaces.",
   facts: [
     { label: "Based in", value: "Addis Ababa, Ethiopia" },

@@ -381,6 +381,39 @@ export type CaseStudy = {
  */
 export const CASE_STUDIES: readonly CaseStudy[] = [
   {
+    slug: "chatgpt-clone",
+    title: "ChatGPT Clone",
+    role: "Backend and AI integration",
+    period: "2026",
+    stack: ["Node.js", "Express", "MySQL", "Gemini API", "React", "Vite"],
+    problem:
+      "An Evangadi Education assignment: the React frontend was provided, and the job was everything behind it. A chat interface needs an API that stores conversations, calls a language model, and keeps each user's chats private — and this assistant had to stay on topic, answering programming, software engineering, computer science and IT questions only.",
+    approach:
+      "A Node.js and Express API split into routes, controllers, models and services, over MySQL. The Gemini service carries the system instruction that keeps answers on topic, and answers stream to the browser piece by piece. On top of the core chat the backend supports multiple chats, projects, file attachments, message versions for edit and regenerate, archived chats, read-only shared links, and accounts.",
+    decisions: [
+      {
+        title: "Guests can chat before signing up",
+        body: "Like ChatGPT, the app opens straight on the chat. A guest's conversation stays in the browser tab, and signing up saves it into the new account. Guests are limited to 20 questions per hour per IP.",
+      },
+      {
+        title: "Credentials are never stored in readable form",
+        body: "Passwords are stored as scrypt hashes and login tokens as SHA-256 hashes. Repeated wrong passwords are blocked for 15 minutes, and a password reset link works once, for 30 minutes.",
+      },
+      {
+        title: "Schema changes as numbered migrations",
+        body: "Each feature that changed the database — chats, attachments, projects, versions, archive and sharing — shipped as its own migration, so an existing database upgrades without losing messages.",
+      },
+      {
+        title: "Tests that check users are isolated",
+        body: "The API smoke tests sign up throwaway accounts and confirm one user cannot see or change another's chats, projects or files, then delete their accounts so a run leaves nothing behind.",
+      },
+    ],
+    outcome:
+      "Deployed on free plans: the React frontend on Vercel, the Express API on Render and the database on TiDB Cloud, with every push to main redeploying.",
+    repo: "https://github.com/eyuye0319/chatgpt-clone-project",
+    live: "https://chatgpt-clone-evangadi.vercel.app",
+  },
+  {
     slug: "malware-analysis",
     title: "DDDQN for Android Security Testing",
     role: "RL Engine Trainer, INSA",

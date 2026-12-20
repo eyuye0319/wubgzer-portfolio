@@ -3,3 +3,11 @@
 Personal portfolio of Wubgzer Alemayehu, Software Engineer and Full Stack Developer in Addis Ababa, Ethiopia.
 
 **Live site:** https://wubgzer-portfolio.vercel.app
+
+## What's on the site
+
+- **Work** — featured projects with live screenshots: ChatGPT Clone, ZemaHub, Kelela, Teklehaymanot School Management, AegisSec and Wubgzer Todo, followed by the DDDQN Android security research and an archive of other public repositories.
+- **Case studies** — longer write-ups at `/work/<slug>` for DDDQN, AegisSec, Teklehaymanot and Campus Bite.
+- **About, Skills, Experience and Contact** sections.
+- **GitHub contributions** — a live calendar read from GitHub and refreshed hourly.
+- **Resume** — a printable resume at `/resume`.

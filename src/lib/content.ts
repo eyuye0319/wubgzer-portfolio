@@ -252,6 +252,17 @@ export const PROJECTS: readonly Project[] = [
     live: "https://zemahub-orthodox.onrender.com",
   },
   {
+    slug: "kelela",
+    index: "03",
+    title: "Kelela — GBV Reporting and Survivor Support",
+    summary:
+      "AI-powered gender-based violence reporting and survivor support platform for Ethiopia: anonymous reporting, one-tap SOS, multilingual Kelela AI in English, Amharic, Afaan Oromoo and Tigrinya, and One-Stop Center coordination.",
+    tech: ["React", "Node.js", "Express", "Tailwind CSS", "Gemini API"],
+    image: "/images/projects/kelela.jpg",
+    repo: "https://github.com/eyuye0319/Nexorithm",
+    live: "https://kelela-nexorithm.vercel.app",
+  },
+  {
     slug: "aegissec-nids",
     index: "02",
     title: "AegisSec — AI Network Intrusion Detection",

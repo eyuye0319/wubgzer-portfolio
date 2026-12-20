@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   CASE_STUDIES,
+  CERTIFICATIONS,
   LEAD_PROJECT,
   PERSON,
   PROJECTS,
@@ -173,6 +174,51 @@ export default function ResumePage() {
               </div>
               <p className="mt-1 text-sm text-dim">{entry.org}</p>
               <p className="measure mt-3 text-sm leading-relaxed text-muted">{entry.body}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section title="Certifications">
+        <ol className="flex flex-col">
+          {CERTIFICATIONS.map((cert) => (
+            <li key={cert.id} className="border-b border-line py-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                <h3 className="font-display text-base font-semibold tracking-tight">
+                  {cert.title}
+                </h3>
+                <p className="font-mono text-2xs uppercase tracking-[0.14em] text-dim">
+                  {cert.date}
+                </p>
+              </div>
+              <p className="mt-1 text-sm text-dim">{cert.issuer}</p>
+              <p className="measure mt-2 text-sm leading-relaxed text-muted">{cert.detail}</p>
+              <div className="mt-2 flex flex-wrap gap-x-5 font-mono text-2xs uppercase tracking-[0.14em]">
+                <a
+                  href={cert.file}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="text-accent-dim hover:text-accent"
+                  data-print-url={`${bare(SITE.url)}${cert.file}`}
+                >
+                  Certificate
+                </a>
+                {cert.verify && (
+                  <a
+                    href={cert.verify}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="text-accent-dim hover:text-accent"
+                  >
+                    Verify
+                  </a>
+                )}
+                {cert.slug && STUDY_SLUGS.has(cert.slug) && (
+                  <Link href={`/work/${cert.slug}`} className="text-accent-dim hover:text-accent">
+                    Case study
+                  </Link>
+                )}
+              </div>
             </li>
           ))}
         </ol>

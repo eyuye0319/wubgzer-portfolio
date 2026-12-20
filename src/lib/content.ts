@@ -263,6 +263,17 @@ export const PROJECTS: readonly Project[] = [
     live: "https://kelela-nexorithm.vercel.app",
   },
   {
+    slug: "school-management",
+    index: "04",
+    title: "Teklehaymanot School Management",
+    summary:
+      "Enterprise school platform with role-based access, academic administration, attendance, grading, finance, library management and analytics.",
+    tech: ["TypeScript", "React", "Node.js", "Express"],
+    image: "/images/projects/school-management.jpg",
+    repo: "https://github.com/eyuye0319/Teklehaymanot-School-Mgmt-System",
+    live: "https://teklehaymanot-school-mgmt-system.vercel.app",
+  },
+  {
     slug: "aegissec-nids",
     index: "02",
     title: "AegisSec — AI Network Intrusion Detection",
@@ -283,17 +294,6 @@ export const PROJECTS: readonly Project[] = [
     image: "/images/projects/avenora.jpg",
     repo: "https://github.com/eyuye0319/Avenora-Website",
     live: "https://avenora-pharmaceuticals-pharmacy.vercel.app",
-  },
-  {
-    slug: "school-management",
-    index: "04",
-    title: "Teklehaymanot School Management",
-    summary:
-      "Enterprise school platform with role-based access, academic administration, attendance, grading, finance, library management and analytics.",
-    tech: ["TypeScript", "React", "Node.js", "Express"],
-    image: "/images/projects/school-management.jpg",
-    repo: "https://github.com/eyuye0319/Teklehaymanot-School-Mgmt-System",
-    live: "https://teklehaymanot-school-mgmt-system.vercel.app",
   },
   {
     slug: "todo-app",

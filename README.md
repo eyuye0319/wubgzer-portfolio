@@ -63,3 +63,13 @@ src/
     github.ts       reads the public GitHub contribution calendar
 public/images/      profile photo and project screenshots
 ```
+
+## Deployment
+
+The site deploys on Vercel. Set one environment variable (see [`.env.example`](.env.example)):
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Public origin, used for canonical URLs, the sitemap and Open Graph images. Defaults to `https://wubgzer-portfolio.vercel.app`. |
+
+The GitHub contribution calendar needs no token: it reads the public profile page and is cached for an hour.

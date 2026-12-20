@@ -210,7 +210,7 @@ export const TIMELINE: readonly TimelineEntry[] = [
  */
 export const LEAD_PROJECT: Project = {
   slug: "malware-analysis",
-  index: "01",
+  index: "07",
   title: "DDDQN for Android Security Testing",
   summary:
     "A Double Dueling Deep Q-Network trained to explore Android applications for security testing, evaluated against a mock environment ahead of integration with real Android and MobSF data.",

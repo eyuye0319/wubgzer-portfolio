@@ -20,3 +20,22 @@ Personal portfolio of Wubgzer Alemayehu, Software Engineer and Full Stack Develo
 - [Biome](https://biomejs.dev) for linting and formatting
 - Vercel Analytics and Speed Insights
 - Deployed on Vercel
+
+## Running locally
+
+Requires Node.js 20 or later and [pnpm](https://pnpm.io).
+
+```bash
+pnpm install
+pnpm dev        # http://localhost:3000
+```
+
+Other scripts:
+
+| Command | What it does |
+| --- | --- |
+| `pnpm build` | Production build |
+| `pnpm start` | Serve the production build |
+| `pnpm lint` | Biome check |
+| `pnpm lint:fix` | Biome check with fixes applied |
+| `pnpm typecheck` | TypeScript check without emitting files |

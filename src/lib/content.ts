@@ -241,6 +241,17 @@ export const PROJECTS: readonly Project[] = [
     live: "https://chatgpt-clone-evangadi.vercel.app",
   },
   {
+    slug: "zemahub",
+    index: "02",
+    title: "ZemaHub",
+    summary:
+      "Bilingual Amharic and English platform for discovering and streaming Ethiopian Orthodox mezmur and spiritual films, with a church calendar, lyrics, accounts and a Gemini assistant that answers by text or voice.",
+    tech: ["TypeScript", "React", "Express", "MongoDB", "Gemini API"],
+    image: "/images/projects/zemahub.jpg",
+    repo: "https://github.com/eyuye0319/zemahub",
+    live: "https://zemahub-orthodox.onrender.com",
+  },
+  {
     slug: "aegissec-nids",
     index: "02",
     title: "AegisSec — AI Network Intrusion Detection",

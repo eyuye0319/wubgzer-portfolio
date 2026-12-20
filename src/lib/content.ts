@@ -447,6 +447,43 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     live: "https://zemahub-orthodox.onrender.com",
   },
   {
+    slug: "kelela",
+    title: "Kelela — GBV Reporting and Survivor Support",
+    role: "Team NEXORITHM, BRUH-ENAT Women's Tech Innovation Hackathon",
+    period: "2026",
+    stack: ["React 19", "Vite", "Tailwind CSS", "Node.js", "Express", "PostgreSQL", "Gemini API"],
+    problem:
+      "A woman facing gender-based violence in Ethiopia may need legal, medical, psychological or protection support, but reporting can feel unsafe: she may not want to give her name, may have no time to type, and may not want every office to read her story. Kelela — ከለላ, shelter or protection in Amharic — is a platform where she can report, get help and track her case on her own terms.",
+    approach:
+      "A React 19 front end over a Node.js and Express REST API on PostgreSQL. A survivor reports on one short page, with or without her name, attaches evidence, and chooses which kinds of support she wants. She receives a reference number and a private tracking code, can send a one-tap SOS, and can talk to Kelela AI in English, Amharic, Afaan Oromoo or Tigrinya. A One-Stop Center coordinator and separate legal, healthcare and psychological consoles handle the case.",
+    decisions: [
+      {
+        title: "The server decides who sees what",
+        body: "Roles come from the database session on every request, never from the browser. A department sees the narrative only if she agreed to share it with that department, and a user who may not see a record gets a 404, so they cannot learn it exists.",
+      },
+      {
+        title: "Evidence is encrypted and never downloadable",
+        body: "Files are checked by content, encrypted at rest with AES-256-GCM, and viewed through 60-second single-use tokens tied to the viewer, with a watermark. No download or export endpoint exists.",
+      },
+      {
+        title: "An SOS that needs no typing",
+        body: "One tap starts a 3-second countdown she can cancel, then alerts the coordinator at once. Location is attached only if she allows it. The interface states plainly that Kelela is not an emergency dispatch service.",
+      },
+      {
+        title: "An AI that does not invent",
+        body: "Every Kelela AI request goes through the backend. Legal answers draw only on imported legal texts that a Legal admin has approved; without a matching source, legal claims are removed. It never diagnoses or prescribes, strips contact details before anything reaches the provider, and deletes conversations after 30 days.",
+      },
+      {
+        title: "A quick exit",
+        body: "An eye icon, or Esc pressed twice, leaves the site at once, replaces the page so Back does not return to Kelela, and clears session storage.",
+      },
+    ],
+    outcome:
+      "Deployed, with the core platform — reporting, tracking, SOS, consoles, audit trail and evidence — covered by backend tests and browser checks, and Gemini connected and tested live. Translations, health content and legal texts are marked as awaiting native-speaker, professional and legal review, and the support directory holds demo entries only.",
+    repo: "https://github.com/eyuye0319/Nexorithm",
+    live: "https://kelela-nexorithm.vercel.app",
+  },
+  {
     slug: "malware-analysis",
     title: "DDDQN for Android Security Testing",
     role: "RL Engine Trainer, INSA",

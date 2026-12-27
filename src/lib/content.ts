@@ -276,7 +276,10 @@ export const LEAD_PROJECT: Project = {
  * trimmed — not written here.
  *
  * The order is the owner's: ChatGPT Clone, ZemaHub, Kelela, Teklehaymanot,
- * AegisSec, Wubgzer Todo. Avenora and Pixel Company moved to the archive.
+ * AegisSec, Evangadi Forum, Wubgzer Todo, Netflix Clone. Avenora and Pixel
+ * Company moved to the archive. Evangadi Forum and Netflix Clone are Evangadi
+ * Tech Academy projects; their images are the owner's own screenshots, and
+ * neither has a public deployment linked yet, so their cards link to source.
  *
  * Travel Booking System, Cafe Mobile App and Concert Ticket System used to sit
  * at the top of this list, illustrated with stock photography and linking to

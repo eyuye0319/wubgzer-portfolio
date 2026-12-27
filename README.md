@@ -6,7 +6,7 @@ Personal portfolio of Wubgzer Alemayehu, Software Engineer and Full Stack Develo
 
 ## What's on the site
 
-- **Work** — featured projects with live screenshots: ChatGPT Clone, ZemaHub, Kelela, Teklehaymanot School Management, AegisSec, Evangadi Forum, Wubgzer Todo and Netflix Clone, followed by the DDDQN Android security research and an archive of other public repositories.
+- **Work** — featured projects with live screenshots: ChatGPT Clone, ZemaHub, Kelela, Teklehaymanot School Management, Evangadi Forum, AegisSec, Wubgzer Todo and Netflix Clone, followed by the DDDQN Android security research and an archive of other public repositories.
 - **Case studies** — longer write-ups at `/work/<slug>` for ChatGPT Clone, ZemaHub, Kelela, Teklehaymanot, AegisSec, DDDQN and Campus Bite.
 - **About, Skills, Experience and Contact** sections.
 - **GitHub contributions** — a live calendar read from GitHub and refreshed hourly.

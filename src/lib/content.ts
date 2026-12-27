@@ -276,7 +276,7 @@ export const LEAD_PROJECT: Project = {
  * trimmed — not written here.
  *
  * The order is the owner's: ChatGPT Clone, ZemaHub, Kelela, Teklehaymanot,
- * AegisSec, Evangadi Forum, Wubgzer Todo, Netflix Clone. Avenora and Pixel
+ * Evangadi Forum, AegisSec, Wubgzer Todo, Netflix Clone. Avenora and Pixel
  * Company moved to the archive. Evangadi Forum and Netflix Clone are Evangadi
  * Tech Academy projects; their images are the owner's own screenshots. The
  * Forum's live site is the team deployment. Netflix Clone is hosted on
@@ -334,19 +334,8 @@ export const PROJECTS: readonly Project[] = [
     live: "https://teklehaymanot-school-mgmt-system.vercel.app",
   },
   {
-    slug: "aegissec-nids",
-    index: "05",
-    title: "AegisSec — AI Network Intrusion Detection",
-    summary:
-      "Detection and response platform combining machine learning, reinforcement learning, FastAPI, React and Gemini to analyse threats in real time.",
-    tech: ["TypeScript", "FastAPI", "PyTorch", "Scikit-learn", "React"],
-    image: "/images/projects/aegissec.jpg",
-    repo: "https://github.com/eyuye0319/AI--Security--Netwok--Detection-System",
-    live: "https://ai-security-netwok-detection-system.vercel.app",
-  },
-  {
     slug: "evangadi-forum",
-    index: "06",
+    index: "05",
     title: "Evangadi Forum",
     summary:
       "AI-powered community forum built at Evangadi Tech Academy: questions and answers with Gemini semantic search, an AI question coach and answer evaluator, and a course-PDF knowledge base that answers with citations.",
@@ -354,6 +343,17 @@ export const PROJECTS: readonly Project[] = [
     image: "/images/projects/evangadi-forum.jpg",
     repo: "https://github.com/eyuye0319/Evangadi_Forum",
     live: "https://forum.abdusebur.com",
+  },
+  {
+    slug: "aegissec-nids",
+    index: "06",
+    title: "AegisSec — AI Network Intrusion Detection",
+    summary:
+      "Detection and response platform combining machine learning, reinforcement learning, FastAPI, React and Gemini to analyse threats in real time.",
+    tech: ["TypeScript", "FastAPI", "PyTorch", "Scikit-learn", "React"],
+    image: "/images/projects/aegissec.jpg",
+    repo: "https://github.com/eyuye0319/AI--Security--Netwok--Detection-System",
+    live: "https://ai-security-netwok-detection-system.vercel.app",
   },
   {
     slug: "todo-app",

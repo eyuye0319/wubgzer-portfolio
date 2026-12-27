@@ -375,7 +375,7 @@ export const PROJECTS: readonly Project[] = [
     tech: ["React", "Vite", "JavaScript", "Axios", "TMDB API"],
     image: "/images/projects/netflix-clone.jpg",
     repo: "https://github.com/eyuye0319/netflix-clone",
-    live: "https://netflix-clone-bd4.pages.dev",
+    live: "https://wubgzer-movie.pages.dev",
   },
 ];
 
@@ -631,9 +631,9 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       },
     ],
     outcome:
-      "Deployed on Cloudflare Pages, with lint, tests and a production build running on every pull request. There are no user accounts: My List is stored in the browser.",
+      "Deployed on Cloudflare Pages, with lint, tests and a production build running on every pull request. The first deployments used the real Netflix logo and links: Netlify suspended the account and Google marked the next one as a dangerous site. I rebranded the deployed site as Wubgzer Movies, with its own logo and no Netflix links, and it is live again. There are no user accounts: My List is stored in the browser.",
     repo: "https://github.com/eyuye0319/netflix-clone",
-    live: "https://netflix-clone-bd4.pages.dev",
+    live: "https://wubgzer-movie.pages.dev",
   },
   {
     slug: "malware-analysis",

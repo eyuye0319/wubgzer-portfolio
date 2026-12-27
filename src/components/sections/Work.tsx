@@ -92,6 +92,20 @@ export function Work(): React.ReactNode {
                           className="size-4 shrink-0 self-center text-dim transition-transform duration-150 ease-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                         />
                       </a>
+                    ) : project.repo ? (
+                      <a
+                        href={project.repo}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="inline-flex items-baseline gap-1.5 transition-colors duration-150 hover:text-accent"
+                      >
+                        {project.title}
+                        <ArrowUpRight
+                          aria-hidden="true"
+                          strokeWidth={2}
+                          className="size-4 shrink-0 self-center text-dim transition-transform duration-150 ease-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        />
+                      </a>
                     ) : (
                       project.title
                     )}
@@ -109,6 +123,8 @@ export function Work(): React.ReactNode {
                 <div className="flex flex-wrap items-center gap-x-6">
                   {hasStudy && <StudyLink slug={project.slug} />}
                   {project.live && <LiveLink href={project.live} label="Live site" />}
+                  {/* No public deployment: point at the code instead of leaving the card without a link. */}
+                  {!project.live && project.repo && <LiveLink href={project.repo} label="Source" />}
                 </div>
               </div>
             </li>

@@ -457,7 +457,8 @@ export type CaseStudy = {
 /**
  * Written from what the repositories themselves document — READMEs, the GitHub
  * repository description, and the committed source layout, read on 2026-08-23
- * (ChatGPT Clone, ZemaHub and Kelela on 2026-12-20). Nothing here is estimated or embellished. Where a project has no
+ * (ChatGPT Clone, ZemaHub and Kelela on 2026-12-20; Evangadi Forum and Netflix
+ * Clone on 2026-12-27, where the role names only the owner's own commits). Nothing here is estimated or embellished. Where a project has no
  * measured result yet, the outcome says so rather than inventing a figure.
  */
 export const CASE_STUDIES: readonly CaseStudy[] = [
@@ -563,6 +564,76 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       "Deployed, with the core platform — reporting, tracking, SOS, consoles, audit trail and evidence — covered by backend tests and browser checks, and Gemini connected and tested live. Translations, health content and legal texts are marked as awaiting native-speaker, professional and legal review, and the support directory holds demo entries only.",
     repo: "https://github.com/eyuye0319/Nexorithm",
     live: "https://kelela-nexorithm.vercel.app",
+  },
+  {
+    slug: "evangadi-forum",
+    title: "Evangadi Forum — AI-Powered Community Forum",
+    role: "Full-stack, team project at Evangadi Tech Academy. I built the question list API, the AI answers over course PDFs, and the admin console.",
+    period: "2026",
+    stack: ["React", "Node.js", "Express", "MySQL", "Gemini API"],
+    problem:
+      'Students in an Evangadi Tech cohort need one place to ask questions and get answers. They also need a way to find out whether the same question was already asked, and to ask about their own course material. Beginners often write questions like "my code doesn\'t work", which are hard to answer.',
+    approach:
+      "A React front end over a Node.js and Express API on MySQL. Questions get Gemini embeddings, so search works by meaning as well as keywords. Gemini also coaches a question draft before it is posted and checks whether an answer fits the question. Students can upload course PDFs and ask questions about them. The team split the work into numbered tasks, each delivered on its own feature branch through a pull request.",
+    decisions: [
+      {
+        title: "Answers come from the student's own PDF, with citations",
+        body: "I built the endpoint that answers a question from an uploaded course PDF. It finds the most relevant passages, sends only those to Gemini, and returns the answer with the passages it cited. When the PDF does not contain the answer, it says so instead of guessing. The context sent is capped at 8,000 characters, the request times out after 20 seconds and is retried once.",
+      },
+      {
+        title: "Uploaded text cannot give the AI instructions",
+        body: "Each passage is wrapped in delimiters, and the prompt tells Gemini to treat that text as material, not as instructions. Tests check the delimiters and the context limit.",
+      },
+      {
+        title: "An admin console with three roles",
+        body: "I built the admin console, backend and frontend, with the roles user, moderator and super admin. It covers platform statistics, a 14-day activity chart, member search, suspension, and removing questions and answers. The role and suspension status are read from the database on every request, so a change takes effect at once, even for someone already signed in.",
+      },
+      {
+        title: "Safety rules enforced on the server",
+        body: "Staff can suspend only members with a lower role, nobody can change their own role, and the last super admin can never be demoted. Every staff action is written to an audit log in the same database transaction as the change itself.",
+      },
+    ],
+    outcome:
+      "Live at forum.abdusebur.com, deployed by a teammate. My parts are covered by tests: the question list endpoint, the PDF answer endpoint, and the admin permission rules and route access.",
+    repo: "https://github.com/eyuye0319/Evangadi_Forum",
+    live: "https://forum.abdusebur.com",
+  },
+  {
+    slug: "netflix-clone",
+    title: "Netflix Clone",
+    role: "Frontend, one of a 12-member team at Evangadi Tech Academy. I added the tests, CI, error recovery, accessibility and performance fixes, and deployed it.",
+    period: "2026",
+    stack: ["React", "Vite", "JavaScript", "Axios", "TMDB API", "Vitest"],
+    problem:
+      "A bootcamp group project: a movie-browsing interface in the style of a streaming site, built on the TMDB API by a team of 12 working through feature branches and pull requests. Once the features were in, the app still had no tests and no automatic checks. One bad API response could blank the whole page, and phones downloaded images far larger than they needed.",
+    approach:
+      "A React and Vite single-page app. Category sliders load from TMDB in parallel, the Play button opens YouTube trailers, there is search, and a My List is saved in the browser. My part was making it reliable: a test runner, checks on every pull request, recovery from errors, accessibility and image sizes.",
+    decisions: [
+      {
+        title: "A broken component no longer blanks the app",
+        body: "An error boundary wraps the page content, inside the layout, so the header and footer stay usable and a Try again button reloads just that part. It resets when the user moves to another page.",
+      },
+      {
+        title: "Retry one row, not the whole page",
+        body: "A failed row used to reload all eight rows on the home page and throw away the seven that had loaded. Now Retry reloads only the row that failed.",
+      },
+      {
+        title: "Images sized for the device",
+        body: "Every card requested a 500-pixel-wide image, even on a phone where a card is about 160 pixels wide. Cards now offer three sizes, and the browser picks the one that fits the screen.",
+      },
+      {
+        title: "Checks on every pull request",
+        body: "I added Vitest with tests for the movie display helpers, and a GitHub Actions workflow that runs lint, the tests and a production build on every pull request. The build fails on purpose when the TMDB key is missing, so the site can never go live with no movies.",
+      },
+      {
+        title: "Usable without a mouse",
+        body: "The card preview is now a real button, so it works from the keyboard, and the app respects the reduced-motion setting.",
+      },
+    ],
+    outcome:
+      "Deployed on Cloudflare Pages, with lint, tests and a production build running on every pull request. There are no user accounts: My List is stored in the browser.",
+    repo: "https://github.com/eyuye0319/netflix-clone",
+    live: "https://netflix-clone-bd4.pages.dev",
   },
   {
     slug: "malware-analysis",

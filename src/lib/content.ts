@@ -279,7 +279,7 @@ export const LEAD_PROJECT: Project = {
  * Evangadi Forum, AegisSec, Wubgzer Todo, Netflix Clone. Avenora and Pixel
  * Company moved to the archive. Evangadi Forum and Netflix Clone are Evangadi
  * Tech Academy projects; their images are the owner's own screenshots. The
- * Forum's live site is the team deployment. Netflix Clone is hosted on
+ * Forum's live site is the owner's own Vercel deployment. Netflix Clone is hosted on
  * Cloudflare Pages, kept apart from the Vercel account that serves this site.
  * A card with no live site links to its source instead.
  *
@@ -342,7 +342,7 @@ export const PROJECTS: readonly Project[] = [
     tech: ["React", "Node.js", "Express", "MySQL", "Gemini API"],
     image: "/images/projects/evangadi-forum.jpg",
     repo: "https://github.com/eyuye0319/Evangadi_Forum",
-    live: "https://forum.abdusebur.com",
+    live: "https://evangadi-forum-wubgzer.vercel.app",
   },
   {
     slug: "aegissec-nids",
@@ -594,9 +594,9 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       },
     ],
     outcome:
-      "Live at forum.abdusebur.com, deployed by a teammate. My parts are covered by tests: the question list endpoint, the PDF answer endpoint, and the admin permission rules and route access.",
+      "Deployed on my own Vercel account, with the Express API on Render. My parts are covered by tests: the question list endpoint, the PDF answer endpoint, and the admin permission rules and route access.",
     repo: "https://github.com/eyuye0319/Evangadi_Forum",
-    live: "https://forum.abdusebur.com",
+    live: "https://evangadi-forum-wubgzer.vercel.app",
   },
   {
     slug: "netflix-clone",

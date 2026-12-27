@@ -340,6 +340,16 @@ export const PROJECTS: readonly Project[] = [
     live: "https://ai-security-netwok-detection-system.vercel.app",
   },
   {
+    slug: "evangadi-forum",
+    index: "06",
+    title: "Evangadi Forum",
+    summary:
+      "AI-powered community forum built at Evangadi Tech Academy: questions and answers with Gemini semantic search, an AI question coach and answer evaluator, and a course-PDF knowledge base that answers with citations.",
+    tech: ["React", "Node.js", "Express", "MySQL", "Gemini API"],
+    image: "/images/projects/evangadi-forum.jpg",
+    repo: "https://github.com/eyuye0319/Evangadi_Forum",
+  },
+  {
     slug: "todo-app",
     index: "06",
     title: "Wubgzer Todo",

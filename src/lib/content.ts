@@ -351,7 +351,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: "todo-app",
-    index: "06",
+    index: "07",
     title: "Wubgzer Todo",
     summary:
       "Task manager with priority handling, category tagging, due dates, analytics dashboards, search and filtering, and persistent local storage.",
@@ -359,6 +359,16 @@ export const PROJECTS: readonly Project[] = [
     image: "/images/projects/todo-app-light.jpg",
     repo: "https://github.com/eyuye0319/wubgzer-todo-app",
     live: "https://wubgzer-todo-app.vercel.app",
+  },
+  {
+    slug: "netflix-clone",
+    index: "08",
+    title: "Netflix Clone",
+    summary:
+      "Group project at Evangadi Tech Academy: a responsive movie-browsing interface on the TMDB API, with category sliders, YouTube trailers, search, and a My List saved in the browser.",
+    tech: ["React", "Vite", "JavaScript", "Axios", "TMDB API"],
+    image: "/images/projects/netflix-clone.jpg",
+    repo: "https://github.com/eyuye0319/netflix-clone",
   },
 ];
 

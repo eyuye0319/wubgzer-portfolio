@@ -278,8 +278,9 @@ export const LEAD_PROJECT: Project = {
  * The order is the owner's: ChatGPT Clone, ZemaHub, Kelela, Teklehaymanot,
  * AegisSec, Evangadi Forum, Wubgzer Todo, Netflix Clone. Avenora and Pixel
  * Company moved to the archive. Evangadi Forum and Netflix Clone are Evangadi
- * Tech Academy projects; their images are the owner's own screenshots, and
- * neither has a public deployment linked yet, so their cards link to source.
+ * Tech Academy projects; their images are the owner's own screenshots. The
+ * Forum's live site is the team deployment; a card with no live site links to
+ * its source instead.
  *
  * Travel Booking System, Cafe Mobile App and Concert Ticket System used to sit
  * at the top of this list, illustrated with stock photography and linking to
@@ -351,6 +352,7 @@ export const PROJECTS: readonly Project[] = [
     tech: ["React", "Node.js", "Express", "MySQL", "Gemini API"],
     image: "/images/projects/evangadi-forum.jpg",
     repo: "https://github.com/eyuye0319/Evangadi_Forum",
+    live: "https://forum.abdusebur.com",
   },
   {
     slug: "todo-app",

@@ -258,7 +258,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
  */
 export const LEAD_PROJECT: Project = {
   slug: "malware-analysis",
-  index: "07",
+  index: "09",
   title: "DDDQN for Android Security Testing",
   summary:
     "A Double Dueling Deep Q-Network trained to explore Android applications for security testing, evaluated against a mock environment ahead of integration with real Android and MobSF data.",
@@ -380,7 +380,7 @@ export const PROJECTS: readonly Project[] = [
  */
 export const ARCHIVE: readonly ArchiveEntry[] = [
   {
-    index: "08",
+    index: "10",
     name: "Avenora Pharmaceuticals",
     summary:
       "Pharmaceutical platform covering retail pharmacy services, medicine management, international export, wholesale supply and regulatory compliance.",
@@ -389,7 +389,7 @@ export const ARCHIVE: readonly ArchiveEntry[] = [
     live: "https://avenora-pharmaceuticals-pharmacy.vercel.app",
   },
   {
-    index: "09",
+    index: "11",
     name: "Pixel Company",
     summary:
       "Digital agency website covering web development, branding, digital marketing and creative business services.",
@@ -398,7 +398,7 @@ export const ARCHIVE: readonly ArchiveEntry[] = [
     live: "https://pixel-copmany.vercel.app",
   },
   {
-    index: "10",
+    index: "12",
     slug: "campus-bite",
     name: "Campus Bite",
     summary:
@@ -408,7 +408,7 @@ export const ARCHIVE: readonly ArchiveEntry[] = [
     live: "https://wubgzercampusbite.netlify.app",
   },
   {
-    index: "11",
+    index: "13",
     name: "Knowledge Management System",
     summary:
       "Knowledge management system built during the INSA internship — document management and organisational knowledge sharing behind a responsive interface.",
@@ -416,7 +416,7 @@ export const ARCHIVE: readonly ArchiveEntry[] = [
     repo: "https://github.com/eyuye0319/KMS",
   },
   {
-    index: "12",
+    index: "14",
     name: "WA Paper Bag Website",
     summary:
       "Responsive site for a paper bag manufacturer, showcasing eco-friendly packaging products, services and brand identity.",
@@ -424,7 +424,7 @@ export const ARCHIVE: readonly ArchiveEntry[] = [
     repo: "https://github.com/eyuye0319/WA-Paper--Bag-Website",
   },
   {
-    index: "13",
+    index: "15",
     name: "Python Slot Machine",
     summary:
       "Console slot machine with betting, paylines, symbol matching, winnings and balance management.",

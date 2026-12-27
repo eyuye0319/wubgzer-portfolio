@@ -279,8 +279,9 @@ export const LEAD_PROJECT: Project = {
  * AegisSec, Evangadi Forum, Wubgzer Todo, Netflix Clone. Avenora and Pixel
  * Company moved to the archive. Evangadi Forum and Netflix Clone are Evangadi
  * Tech Academy projects; their images are the owner's own screenshots. The
- * Forum's live site is the team deployment; a card with no live site links to
- * its source instead.
+ * Forum's live site is the team deployment. Netflix Clone is hosted on
+ * Cloudflare Pages, kept apart from the Vercel account that serves this site.
+ * A card with no live site links to its source instead.
  *
  * Travel Booking System, Cafe Mobile App and Concert Ticket System used to sit
  * at the top of this list, illustrated with stock photography and linking to
@@ -374,6 +375,7 @@ export const PROJECTS: readonly Project[] = [
     tech: ["React", "Vite", "JavaScript", "Axios", "TMDB API"],
     image: "/images/projects/netflix-clone.jpg",
     repo: "https://github.com/eyuye0319/netflix-clone",
+    live: "https://netflix-clone-bd4.pages.dev",
   },
 ];
 
